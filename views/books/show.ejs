@@ -1,0 +1,14 @@
+
+
+<h2><%= book.title %></h2>
+<p><strong>Author:</strong> <%= book.author %></p>
+<p><strong>Price:</strong> $<%= book.price.toFixed(2) %></p>
+<p><strong>Stock:</strong> <%= book.stock %></p>
+
+<div class="mt-3">
+  <a href="/books/<%= book._id %>/edit" class="btn btn-outline-primary">Edit</a>
+  <form action="/books/<%= book._id %>?_method=DELETE" method="POST" class="d-inline">
+    <button type="submit" class="btn btn-danger">Delete</button>
+  </form>
+  <a href="/" class="btn btn-secondary">Back</a>
+</div>
