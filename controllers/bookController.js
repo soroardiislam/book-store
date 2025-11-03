@@ -1,7 +1,6 @@
-// controllers/bookController.js
+
 const Book = require('../models/Book');
 
-// 🧾 Show all books (for HTML view)
 exports.index = async (req, res) => {
   try {
     const books = await Book.find().sort({ createdAt: -1 });
@@ -11,7 +10,6 @@ exports.index = async (req, res) => {
   }
 };
 
-// 📚 API: Get all books (JSON)
 exports.apiList = async (req, res) => {
   try {
     const books = await Book.find().sort({ createdAt: -1 });
@@ -21,19 +19,17 @@ exports.apiList = async (req, res) => {
   }
 };
 
-// ➕ New book form (HTML)
+
 exports.newForm = (req, res) => {
   res.render('books/new');
-};
-
-// 🧩 Create new book (form or API)
+}
 exports.create = async (req, res) => {
   try {
     const { title, author, price, stock } = req.body;
     const book = new Book({ title, author, price, stock });
     await book.save();
 
-    // JSON request হলে JSON রেসপন্স দেবে
+    
     if (req.is('application/json') || req.headers.accept?.includes('application/json')) {
       return res.status(201).json(book);
     }
@@ -45,7 +41,7 @@ exports.create = async (req, res) => {
   }
 };
 
-// 🔍 Show single book (HTML)
+
 exports.show = async (req, res) => {
   try {
     const book = await Book.findById(req.params.id);
@@ -56,7 +52,7 @@ exports.show = async (req, res) => {
   }
 };
 
-// ✏️ Edit form (HTML)
+
 exports.editForm = async (req, res) => {
   try {
     const book = await Book.findById(req.params.id);
@@ -67,7 +63,6 @@ exports.editForm = async (req, res) => {
   }
 };
 
-// 🔄 Update book (form or API)
 exports.update = async (req, res) => {
   try {
     const { title, author, price, stock } = req.body;
@@ -89,7 +84,6 @@ exports.update = async (req, res) => {
   }
 };
 
-// ❌ Delete book (form or API)
 exports.delete = async (req, res) => {
   try {
     const book = await Book.findByIdAndDelete(req.params.id);
